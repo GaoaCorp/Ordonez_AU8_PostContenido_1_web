@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Estudiantes</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f4f6f8;
+            color: #222;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            color: #065A82;
+            margin: 0;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: 500;
+        }
+        .btn-primary { background: #2E7D32; color: white; }
+        .btn-edit    { background: #1C7293; color: white; }
+        .btn-del     { background: #C62828; color: white; }
+        .btn-primary:hover { background: #256628; }
+        .btn-edit:hover    { background: #155874; }
+        .btn-del:hover     { background: #a01f1f; }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #2E7D32;
+            margin-bottom: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        thead {
+            background: #065A82;
+            color: white;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+        }
+        th {
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+        }
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.15s;
+        }
+        tbody tr:hover { background: #f9fbfd; }
+        tbody tr:last-child { border-bottom: none; }
+
+        .acciones a { margin-right: 4px; font-size: 0.85rem; padding: 6px 10px; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #888;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            background: #e3f2fd;
+            color: #1565C0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Gestion de Estudiantes</h1>
+                <p class="subtitle">
+                    <span th:text="${#lists.size(estudiantes)}">0</span> estudiante(s) registrado(s)
+                </p>
+            </div>
+            <a th:href="@{/estudiantes/nuevo}" class="btn btn-primary">+ Nuevo Estudiante</a>
+        </header>
+
+        <!-- Mensaje flash de operaciones exitosas -->
+        <div th:if="${mensaje}" class="alert" th:text="${mensaje}"></div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Correo</th>
+                        <th>Carrera</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="e : ${estudiantes}">
+                        <td th:text="${e.id}">1</td>
+                        <td th:text="${e.nombre}">Nombre</td>
+                        <td th:text="${e.apellido}">Apellido</td>
+                        <td th:text="${e.correo}">correo@ejemplo.com</td>
+                        <td><span class="badge" th:text="${e.carrera}">Ingenieria</span></td>
+                        <td class="acciones">
+                            <a th:href="@{/estudiantes/editar/{id}(id=${e.id})}"
+                               class="btn btn-edit">Editar</a>
+                            <a th:href="@{/estudiantes/eliminar/{id}(id=${e.id})}"
+                               class="btn btn-del">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(estudiantes)}">
+                        <td colspan="6" class="empty-state">
+                            No hay estudiantes registrados.<br>
+                            <small>Usa el boton "+ Nuevo Estudiante" para agregar el primero.</small>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
